@@ -1,0 +1,195 @@
+# Telegram Bot Sender 配置文件模板
+# 
+# 本文件是配置文件模板，使用前请将其复制为 config.yaml 并根据实际情况修改
+
+# =====================
+# Telegram Bot 配置
+# =====================
+telegram:
+  # 必填: Telegram Bot Token
+  # 从 @BotFather 获取，格式类似: 123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+  bot_token: "YOUR_BOT_TOKEN_HERE"
+  
+  # 必填: 目标群组/频道ID列表
+  # 可以是数字ID或@username格式
+  chat_ids:
+    - -1001234567890  # 群组ID (负数)
+    - "@your_channel"  # 频道用户名
+    # - -1001111111111   # 更多群组
+  
+  # 可选: Telegram API服务器地址
+  api_server: "https://api.telegram.org"
+  
+  # 可选: 请求超时时间(秒)
+  timeout: 30
+  
+  # 可选: 失败重试次数
+  retry_attempts: 3
+
+# =====================
+# 任务调度器配置
+# =====================
+scheduler:
+  # 是否启用调度器
+  enabled: true
+  
+  # 时区设置
+  timezone: "Asia/Shanghai"
+  
+  # 最大并发任务数
+  max_workers: 5
+
+# =====================
+# 日志配置
+# =====================
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # 日志文件路径
+  file_path: "logs/bot.log"
+  
+  # 单个日志文件最大大小(字节) 10MB
+  max_size: 10485760
+  
+  # 保留的备份文件数量
+  backup_count: 5
+  
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# =====================
+# 安全配置
+# =====================
+security:
+  # 是否加密配置文件中的敏感信息
+  encrypt_config: false
+  
+  # 主密码环境变量名(用于加密/解密)
+  master_password_env: "BOT_MASTER_PASSWORD"
+  
+  # 允许的消息文件扩展名
+  allowed_file_extensions:
+    - ".txt"
+    - ".json"
+    - ".csv"
+    - ".md"
+    - ".xlsx"
+
+# =====================
+# 定时任务配置
+# =====================
+tasks:
+  # 示例任务1: 每日早报
+  - name: "daily_morning_news"
+    description: "每日早上8点发送新闻摘要"
+    enabled: true
+    
+    # 调度规则
+    schedule:
+      # Cron表达式: 分 时 日 月 周 (每天8点)
+      cron: "0 8 * * *"
+      enabled: true
+    
+    # 消息配置
+    message:
+      # 消息文件路径
+      source_file: "config/messages/morning_news.txt"
+      
+      # 消息类型: text, photo, document, auto
+      message_type: "text"
+      
+      # 模板变量
+      template_variables:
+        news_source: "科技新闻"
+        update_time: "08:00"
+    
+    # 目标群组 (可以覆盖全局配置)
+    target_chats:
+      - -1001234567890
+  
+  # 示例任务2: 定期图片发送
+  - name: "weekly_report_image"
+    description: "每周一上午10点发送周报图片"
+    enabled: true
+    
+    schedule:
+      # 每周一10点 (周一=1)
+      cron: "0 10 * * 1"
+      enabled: true
+    
+    message:
+      source_file: "config/messages/weekly_report.json"
+      message_type: "photo"
+      template_variables:
+        report_week: "{date:%Y年第%W周}"
+    
+    target_chats:
+      - "@your_channel"
+  
+  # 示例任务3: 间隔时间发送
+  - name: "hourly_status"
+    description: "每小时发送系统状态"
+    enabled: false  # 默认禁用
+    
+    schedule:
+      # 每3600秒(1小时)执行一次
+      interval: 3600
+      enabled: true
+    
+    message:
+      source_file: "config/messages/system_status.json"
+      message_type: "text"
+      template_variables:
+        check_interval: "1小时"
+    
+    target_chats:
+      - -1001234567890
+  
+  # 示例任务4: 从CSV文件读取多条消息
+  - name: "batch_notifications"
+    description: "批量发送通知消息"
+    enabled: false
+    
+    schedule:
+      # 每天下午6点
+      cron: "0 18 * * *"
+      enabled: true
+    
+    message:
+      source_file: "config/messages/notifications.csv"
+      message_type: "auto"
+      template_variables:
+        department: "技术部"
+        sender: "系统管理员"
+
+# =====================
+# 高级配置 (可选)
+# =====================
+
+# 消息发送速率控制
+rate_limiting:
+  # 全局每秒最大消息数 (0.2 = 5秒一条)
+  global_messages_per_second: 0.2
+  
+  # 每个群组每秒最大消息数 (0.2 = 5秒一条)  
+  chat_messages_per_second: 0.2
+
+# 系统监控配置
+monitoring:
+  # 是否启用系统监控
+  enabled: true
+  
+  # 监控数据收集间隔(秒)
+  collect_interval: 60
+  
+  # 告警规则
+  alerts:
+    cpu_high_threshold: 80      # CPU使用率告警阈值(%)
+    memory_high_threshold: 90   # 内存使用率告警阈值(%)
+    error_rate_threshold: 0.1   # 错误率告警阈值(10%)
+
+# 环境变量配置提示
+# 你可以通过以下环境变量来覆盖配置:
+# - TELEGRAM_BOT_TOKEN: Bot Token
+# - BOT_MASTER_PASSWORD: 配置加密主密码

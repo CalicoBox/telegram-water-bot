@@ -1,0 +1,5 @@
+{
+  "type": "text",
+  "content": "📊 {report_type}汇报\n\n📅 时间：{date}\n🏢 部门：{department}\n\n✅ 本周完成：\n• 项目进度更新\n• 代码优化\n• 文档整理\n\n📋 下周计划：\n• 新功能开发\n• 测试用例编写\n• 性能优化\n\n💡 建议：\n继续保持良好的工作节奏，注意劳逸结合。\n\n报告时间：{datetime}",
+  "parse_mode": null
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "content": "📊 **{report_week} 系统运行报告**\n\n✅ **系统状态**: 运行正常\n📈 **消息发送**: 共发送 {random_int:1000:5000} 条消息\n🎯 **成功率**: {random_int:95:99}.{random_int:0:9}%\n⏱️ **平均响应时间**: {random_int:100:300}ms\n\n📋 **本周亮点**:\n• 新增 {random_int:5:20} 个定时任务\n• 优化了消息发送算法\n• 修复了 {random_int:1:5} 个小问题\n\n🔄 **下周计划**:\n• 升级系统监控功能\n• 增加更多消息模板\n• 性能优化\n\n---\n*报告生成时间: {datetime}*",
+    "message_type": "text",
+    "parse_mode": "Markdown"
+  },
+  {
+    "content": "📸 **本周数据可视化图表**\n\n这里可以放置一张数据图表的说明文本。实际使用时，您需要准备相应的图片文件。",
+    "message_type": "photo",
+    "file_path": "config/images/weekly_chart.png",
+    "variables": {
+      "chart_type": "折线图",
+      "data_source": "系统监控数据"
+    }
+  }
+]

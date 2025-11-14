@@ -1,0 +1,188 @@
+# Telegram Personal Sender 配置文件模板
+# 
+# 本文件是配置文件模板，使用前请将其复制为 config.yaml 并根据实际情况修改
+
+# =====================
+# Telegram 个人账号配置
+# =====================
+telegram:
+  # 必填: API ID (从 https://my.telegram.org 获取)
+  api_id: 12345
+  
+  # 必填: API Hash (从 https://my.telegram.org 获取)
+  api_hash: "your_api_hash_here"
+  
+  # 必填: 手机号 (国际格式，如 +86xxxxxxxxxxx)
+  phone_number: "+86xxxxxxxxxxx"
+  
+  # 会话名称 (用于存储登录会话)
+  session_name: "personal_sender"
+  
+  # 设备信息 (可选)
+  device_model: "PC"
+  system_version: "Windows 10"
+  app_version: "1.0.0"
+  lang_code: "zh"
+  
+  # 代理配置 (可选，如需翻墙)
+  # proxy_host: "127.0.0.1"
+  # proxy_port: 1080
+  # proxy_username: null
+  # proxy_password: null
+
+# =====================
+# 任务调度器配置
+# =====================
+scheduler:
+  # 是否启用调度器
+  enabled: true
+  
+  # 时区设置
+  timezone: "Asia/Shanghai"
+  
+  # 最大并发任务数
+  max_workers: 5
+
+# =====================
+# 速率限制配置
+# =====================
+rate_limit:
+  # 每秒发送消息数 (0.2 = 5秒一条)
+  messages_per_second: 0.2
+  
+  # 突发容量 (短时间内可发送的最大消息数)
+  burst_size: 3
+  
+  # 每个聊天的发送限制 (0.2 = 5秒一条)
+  chat_limit: 0.2
+
+# =====================
+# 日志配置
+# =====================
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # 日志文件路径
+  file_path: "logs/app.log"
+  
+  # 单个日志文件最大大小(字节) 10MB
+  max_size: 10485760
+  
+  # 保留的备份文件数量
+  backup_count: 5
+  
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# =====================
+# 安全配置
+# =====================
+security:
+  # 是否加密配置文件中的敏感信息
+  encrypt_config: false
+  
+  # 主密码环境变量名(用于加密/解密)
+  master_password_env: "TELEGRAM_MASTER_PASSWORD"
+  
+  # 会话文件安全
+  session_security: true
+  
+  # 允许的消息文件扩展名
+  allowed_file_extensions:
+    - ".txt"
+    - ".json"
+    - ".csv"
+    - ".md"
+    - ".xlsx"
+    - ".jpg"
+    - ".png"
+    - ".mp4"
+    - ".pdf"
+
+# =====================
+# 定时任务配置
+# =====================
+tasks:
+  # 示例任务1: 每日早安消息
+  - name: "daily_morning_greeting"
+    description: "每天早上8点发送问候消息"
+    enabled: true
+    
+    # 调度配置 - Cron表达式: 分 时 日 月 周
+    cron: "0 8 * * *"  # 每天8点
+    
+    # 消息配置
+    message_file: "messages/morning_greeting.txt"
+    message_type: "text"
+    
+    # 模板变量
+    template_variables:
+      sender_name: "小助手"
+      greeting_type: "早安"
+    
+    # 目标聊天 (支持用户名、群组ID、邀请链接等)
+    target_chats:
+      - "@your_friend"     # 用户名
+      - "-1001234567890"   # 群组ID
+      # - "https://t.me/your_group"  # 邀请链接
+  
+  # 示例任务2: 每周报告
+  - name: "weekly_report"
+    description: "每周一上午10点发送周报"
+    enabled: false  # 默认禁用
+    
+    # 调度配置
+    cron: "0 10 * * 1"  # 每周一10点
+    
+    # 消息配置
+    message_file: "messages/weekly_report.json"
+    message_type: "auto"  # 自动检测类型
+    
+    # 模板变量
+    template_variables:
+      report_type: "周报"
+      department: "技术部"
+    
+    target_chats:
+      - "@work_group"
+  
+  # 示例任务3: 间隔时间发送
+  - name: "hourly_reminder"
+    description: "每2小时发送提醒"
+    enabled: false
+    
+    # 间隔调度 (秒)
+    interval: 7200  # 2小时
+    
+    message_file: "messages/reminder.txt"
+    message_type: "text"
+    
+    template_variables:
+      reminder_type: "工作提醒"
+    
+    target_chats:
+      - "@myself"
+  
+  # 示例任务4: 发送图片
+  - name: "daily_photo"
+    description: "每天晚上9点发送每日一图"
+    enabled: false
+    
+    cron: "0 21 * * *"  # 每天21点
+    
+    message_file: "messages/daily_photo.json"
+    message_type: "photo"
+    
+    template_variables:
+      photo_date: "{date}"
+    
+    target_chats:
+      - "@photo_channel"
+
+# 环境变量配置提示
+# 你可以通过以下环境变量来覆盖配置:
+# - TELEGRAM_API_ID: API ID
+# - TELEGRAM_API_HASH: API Hash  
+# - TELEGRAM_PHONE: 手机号
+# - LOG_LEVEL: 日志级别

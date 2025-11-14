@@ -1,0 +1,24 @@
+content,message_type,parse_mode,variables
+"🔍 **系统状态检查** - {datetime:%H:%M}
+
+💻 **服务状态**: ✅ 运行中
+📊 **内存使用**: {random_int:30:70}%  
+🌐 **网络连接**: 正常
+📱 **消息队列**: {random_int:0:50} 条待发送
+
+⏰ **下次检查**: {check_interval}后",text,Markdown,"{""system_name"": ""Bot Sender""}"
+"⚠️ **注意**: 检测到消息发送延迟
+
+📉 **当前状态**: 
+• 队列积压: {random_int:100:300} 条消息
+• 平均延迟: {random_int:30:120} 秒
+• 建议操作: 稍后再试
+
+🔧 **系统正在自动优化中...**",text,Markdown,"{""priority"": ""high""}"
+"✅ **系统恢复正常**
+
+🎉 所有服务运行正常
+📈 消息发送速度已恢复
+⚡ 队列处理时间: < 10秒
+
+感谢您的耐心等待！",text,Markdown,"{""status"": ""recovered""}"

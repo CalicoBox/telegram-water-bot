@@ -1,0 +1,6 @@
+{
+  "type": "photo",
+  "file_path": "messages/photos/daily.jpg",
+  "content": "📸 每日一图 - {photo_date}\n\n今天的美好瞬间，与你分享 ✨\n\n晚安，愿你有个好梦！🌙",
+  "parse_mode": null
+}
